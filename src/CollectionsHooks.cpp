@@ -34,8 +34,11 @@ public:
         sLog.outString("[mod-twow-collections] World collections loaded.");
     }
 
-    void OnAfterConfigLoad(bool /*reload*/) override
+    void OnAfterConfigLoad(bool reload) override
     {
+        if (!reload)
+            return;
+
         sCollectionsConfig.LoadConfig();
         sCollectionsMgr.LoadWorldCollections();
         sLog.outString("[mod-twow-collections] Config and collections reloaded.");

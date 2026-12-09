@@ -5,6 +5,5 @@ extern void AddCollectionsScriptHooks();
 
 void Addmod_twow_collectionsScripts()
 {
-    sCollectionsMgr.Initialize();
     AddCollectionsScriptHooks();
 }
