@@ -104,3 +104,9 @@ The module comes bundled with `addon/Turtle_Collections`:
 - `data/sql/world/001_base_collections.sql`: Baseline catalogs for 365 mounts (`collection_mount`), 188 pets (`collection_pet`), and 72 toys (`collection_toy`).
 - `data/sql/world/002_mount_gaps_80456.sql`: Fix for Swift Blood Kodo (80456 -> 45044).
 - `data/sql/world/003_companion_critters.sql`: Companion pets creature template classification.
+
+## Database Setup (VMaNGOS)
+
+`Database.AutoUpdate.Enabled = 1` in `mangosd.conf` does **not** auto-import this module's SQL files. Manually import:
+- `data/sql/character/*.sql` into your `characters` database
+- `data/sql/world/*.sql` into your `mangos` (world) database
