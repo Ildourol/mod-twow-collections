@@ -42,7 +42,7 @@ void CollectionsMgr::LoadWorldCollections()
     m_spellToRequiredSkillRank.clear();
 
     // 1. Mounts (with required_skill_rank from item_template)
-    QueryResult* mountRes = WorldDatabase.Query(
+    auto mountRes = WorldDatabase.Query(
         "SELECT cm.itemId, cm.spellId, it.required_skill_rank "
         "FROM collection_mount cm "
         "LEFT JOIN item_template it ON cm.itemId = it.entry");
@@ -61,11 +61,10 @@ void CollectionsMgr::LoadWorldCollections()
             if (reqSkillRank > 0)
                 m_spellToRequiredSkillRank[spellId] = reqSkillRank;
         } while (mountRes->NextRow());
-        delete mountRes;
     }
 
     // 2. Companion Pets
-    QueryResult* petRes = WorldDatabase.Query("SELECT itemId, spellId FROM collection_pet");
+    auto petRes = WorldDatabase.Query("SELECT itemId, spellId FROM collection_pet");
     if (petRes)
     {
         do
@@ -76,11 +75,10 @@ void CollectionsMgr::LoadWorldCollections()
             m_petSpells[itemId] = spellId;
             m_spellToPetItem[spellId] = itemId;
         } while (petRes->NextRow());
-        delete petRes;
     }
 
     // 3. Toys
-    QueryResult* toyRes = WorldDatabase.Query("SELECT itemId, spellId FROM collection_toy");
+    auto toyRes = WorldDatabase.Query("SELECT itemId, spellId FROM collection_toy");
     if (toyRes)
     {
         do
@@ -91,7 +89,6 @@ void CollectionsMgr::LoadWorldCollections()
             m_toySpells[itemId] = spellId;
             m_spellToToyItem[spellId] = itemId;
         } while (toyRes->NextRow());
-        delete toyRes;
     }
 
     // 4. Dynamic scan of DBC spells for all mount spells across the game
