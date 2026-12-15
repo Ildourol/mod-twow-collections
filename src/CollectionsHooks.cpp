@@ -8,6 +8,7 @@
 #include "Chat/Chat.h"
 #include "Opcodes.h"
 #include "Log.h"
+#include "Maps/Map.h"
 #include "Spells/SpellMgr.h"
 #include "Spells/Spell.h"
 #include "Spells/SpellAuras.h"
